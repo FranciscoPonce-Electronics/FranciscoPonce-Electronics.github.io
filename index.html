@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Francisco Ponce — Ingeniero Civil Electrónico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0f1a;
+    --panel: #111a2c;
+    --panel-line: #223252;
+    --copper: #d99a52;
+    --copper-dim: #8a6636;
+    --trace: #5fd0c4;
+    --text: #e8edf4;
+    --text-muted: #8ea0bd;
+    --radius: 3px;
+  }
+
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse at top left, rgba(95,208,196,0.06), transparent 45%),
+      radial-gradient(ellipse at bottom right, rgba(217,154,82,0.07), transparent 50%),
+      var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection{ background: var(--copper); color: #0a0f1a; }
+
+  a{ color: var(--copper); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  :focus-visible{
+    outline: 2px solid var(--trace);
+    outline-offset: 3px;
+  }
+
+  .wrap{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* --- circuit background trace lines --- */
+  .schematic-bg{
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+
+  /* --- HEADER / HERO --- */
+  header{
+    padding: 84px 0 64px;
+    border-bottom: 1px solid var(--panel-line);
+    position: relative;
+  }
+
+  .eyebrow{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--trace);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: rise 0.7s ease forwards;
+  }
+
+  .eyebrow::before{
+    content:"";
+    width: 22px;
+    height: 1px;
+    background: var(--trace);
+  }
+
+  h1{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 3.6rem);
+    font-weight: 700;
+    margin: 0 0 10px;
+    letter-spacing: -0.01em;
+    opacity: 0;
+    animation: rise 0.7s ease 0.08s forwards;
+  }
+
+  .role{
+    font-size: 1.15rem;
+    color: var(--copper);
+    font-weight: 500;
+    margin: 0 0 28px;
+    opacity: 0;
+    animation: rise 0.7s ease 0.16s forwards;
+  }
+
+  .lede{
+    max-width: 58ch;
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    margin: 0 0 34px;
+    opacity: 0;
+    animation: rise 0.7s ease 0.24s forwards;
+  }
+
+  .hero-links{
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: rise 0.7s ease 0.32s forwards;
+  }
+
+  .pill{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    padding: 9px 16px;
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius);
+    color: var(--text);
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+  }
+  .pill:hover{
+    text-decoration: none;
+    border-color: var(--copper);
+    color: var(--copper);
+    background: rgba(217,154,82,0.06);
+  }
+  .pill.primary{
+    border-color: var(--copper-dim);
+    background: rgba(217,154,82,0.1);
+    color: var(--copper);
+  }
+  .pill.primary:hover{ background: rgba(217,154,82,0.18); }
+
+  @keyframes rise{
+    from{ opacity:0; transform: translateY(10px); }
+    to{ opacity:1; transform: translateY(0); }
+  }
+
+  /* --- SECTION LABELS --- */
+  .section{
+    padding: 64px 0;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .section:last-of-type{ border-bottom: none; }
+
+  .section-label{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin: 0 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-label::after{
+    content:"";
+    flex:1;
+    height: 1px;
+    background: var(--panel-line);
+  }
+
+  /* --- PROJECT / COMPONENT CARDS --- */
+  .component{
+    background: linear-gradient(180deg, var(--panel), rgba(17,26,44,0.5));
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius);
+    padding: 30px 30px 26px;
+    margin-bottom: 22px;
+    position: relative;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .component:hover{
+    border-color: var(--copper-dim);
+    transform: translateY(-2px);
+  }
+  .component:last-child{ margin-bottom: 0; }
+
+  .component-head{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .designator{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12.5px;
+    color: var(--copper);
+    border: 1px solid var(--copper-dim);
+    border-radius: var(--radius);
+    padding: 2px 8px;
+    letter-spacing: 0.04em;
+  }
+
+  .component h3{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+  }
+
+  .component p{
+    color: var(--text-muted);
+    margin: 0 0 18px;
+    max-width: 62ch;
+  }
+
+  .tags{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+  .tag{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    color: var(--trace);
+    background: rgba(95,208,196,0.08);
+    border: 1px solid rgba(95,208,196,0.25);
+    border-radius: var(--radius);
+    padding: 4px 9px;
+  }
+
+  .component-link{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .component-link::after{
+    content: "→";
+    transition: transform 0.2s ease;
+  }
+  .component-link:hover::after{ transform: translateX(3px); }
+
+  /* --- PIN HEADER / SKILLS --- */
+  .pinheader{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--panel-line);
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .pin{
+    background: var(--panel);
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pin-dot{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--copper);
+    flex-shrink: 0;
+    box-shadow: 0 0 6px rgba(217,154,82,0.6);
+  }
+  .pin span{
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+  }
+
+  /* --- CONTACT / CONNECTOR FOOTER --- */
+  footer{
+    padding: 56px 0 72px;
+  }
+  .connector{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: var(--radius);
+    padding: 34px;
+  }
+  .connector h2{
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    margin: 0 0 8px;
+  }
+  .connector p{
+    color: var(--text-muted);
+    margin: 0 0 24px;
+  }
+  .contact-rows{
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .contact-row{
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14.5px;
+    padding-bottom: 14px;
+    border-bottom: 1px dashed var(--panel-line);
+  }
+  .contact-row:last-child{ border-bottom: none; padding-bottom: 0; }
+  .contact-label{
+    color: var(--text-muted);
+    width: 90px;
+    flex-shrink: 0;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .foot-note{
+    text-align: center;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11.5px;
+    margin-top: 40px;
+    letter-spacing: 0.04em;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 560px){
+    header{ padding: 56px 0 44px; }
+    .section{ padding: 44px 0; }
+    .contact-row{ flex-direction: column; align-items: flex-start; gap: 4px; }
+    .contact-label{ width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<svg class="schematic-bg" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+  <defs>
+    <pattern id="grid" width="46" height="46" patternUnits="userSpaceOnUse">
+      <path d="M 46 0 L 0 0 0 46" fill="none" stroke="#223252" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#grid)"/>
+</svg>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Portafolio técnico</p>
+    <h1>Francisco Ponce</h1>
+    <p class="role">Ingeniero Civil Electrónico</p>
+    <p class="lede">
+      Diseño y construyo sistemas donde el hardware se encuentra con la inteligencia artificial:
+      visión computacional, control embebido y reconocimiento de componentes electrónicos aplicados
+      a problemas reales.
+    </p>
+    <div class="hero-links">
+      <a class="pill primary" href="https://github.com/FranciscoPonce-Electronics" target="_blank" rel="noopener">GitHub ↗</a>
+      <a class="pill" href="https://www.linkedin.com/in/francisco-ponce-riquelme-41b974225" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a class="pill" href="mailto:francisco.ponce1302@gmail.com">francisco.ponce1302@gmail.com</a>
+    </div>
+  </header>
+
+  <section class="section" id="proyectos">
+    <p class="section-label">Proyectos</p>
+
+    <div class="component">
+      <div class="component-head">
+        <span class="designator">U1</span>
+        <h3>Computer Vision Car Control</h3>
+      </div>
+      <p>
+        Sistema de control vehicular mediante reconocimiento de gestos de brazo con visión computacional,
+        traduciendo movimiento humano en comandos de control en tiempo real.
+      </p>
+      <div class="tags">
+        <span class="tag">Visión computacional</span>
+        <span class="tag">Reconocimiento de gestos</span>
+        <span class="tag">Control embebido</span>
+        <span class="tag">Python</span>
+      </div>
+      <a class="component-link" href="https://github.com/FranciscoPonce-Electronics/Computer-vision-car-control" target="_blank" rel="noopener">Ver repositorio</a>
+    </div>
+
+    <div class="component">
+      <div class="component-head">
+        <span class="designator">U2</span>
+        <h3>Interactive Virtual Assistant</h3>
+      </div>
+      <p>
+        Asistente virtual interactivo que combina proyección, visión computacional y reconocimiento
+        de componentes electrónicos para crear una interfaz física-digital de asistencia técnica.
+      </p>
+      <div class="tags">
+        <span class="tag">Proyección interactiva</span>
+        <span class="tag">Visión computacional</span>
+        <span class="tag">Reconocimiento de componentes</span>
+      </div>
+      <a class="component-link" href="https://github.com/FranciscoPonce-Electronics/interactive-virtual-assistant" target="_blank" rel="noopener">Ver repositorio</a>
+    </div>
+  </section>
+
+  <section class="section" id="stack">
+    <p class="section-label">Áreas de trabajo</p>
+    <div class="pinheader">
+      <div class="pin"><span class="pin-dot"></span><span>Visión computacional</span></div>
+      <div class="pin"><span class="pin-dot"></span><span>Sistemas embebidos</span></div>
+      <div class="pin"><span class="pin-dot"></span><span>Diseño electrónico</span></div>
+      <div class="pin"><span class="pin-dot"></span><span>Python</span></div>
+      <div class="pin"><span class="pin-dot"></span><span>OpenCV</span></div>
+      <div class="pin"><span class="pin-dot"></span><span>Prototipado HW/SW</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="connector">
+      <h2>Conectemos</h2>
+      <p>Disponible para conversar sobre oportunidades y proyectos.</p>
+      <div class="contact-rows">
+        <div class="contact-row">
+          <span class="contact-label">Email</span>
+          <a href="mailto:francisco.ponce1302@gmail.com">francisco.ponce1302@gmail.com</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">LinkedIn</span>
+          <a href="https://www.linkedin.com/in/francisco-ponce-riquelme-41b974225" target="_blank" rel="noopener">francisco-ponce-riquelme-41b974225</a>
+        </div>
+        <div class="contact-row">
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/FranciscoPonce-Electronics" target="_blank" rel="noopener">FranciscoPonce-Electronics</a>
+        </div>
+      </div>
+    </div>
+    <p class="foot-note">FRANCISCO PONCE — INGENIERÍA CIVIL ELECTRÓNICA</p>
+  </footer>
+
+</div>
+
+</body>
+</html>
